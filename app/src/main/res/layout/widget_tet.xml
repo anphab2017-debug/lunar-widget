@@ -25,8 +25,8 @@
     <!-- Kiểu lớn -->
     <LinearLayout android:id="@+id/large" android:layout_width="match_parent"
         android:layout_height="match_parent" android:orientation="horizontal"
-        android:gravity="center_vertical" android:padding="14dp">
-        <LinearLayout android:layout_width="84dp" android:layout_height="84dp"
+        android:gravity="center_vertical" android:padding="8dp">
+        <LinearLayout android:layout_width="64dp" android:layout_height="64dp"
             android:orientation="vertical" android:gravity="center"
             android:background="@drawable/tile_bg">
             <TextView android:id="@+id/tvDays" android:layout_width="wrap_content"
@@ -39,7 +39,7 @@
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:orientation="vertical"
-            android:layout_marginStart="14dp" android:layout_marginEnd="30dp">
+            android:layout_marginStart="10dp" android:layout_marginEnd="26dp">
             <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:textSize="12sp"
                 android:textStyle="bold" android:textColor="#FFE082"/>

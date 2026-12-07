@@ -30,7 +30,7 @@ private val solarHolidays = mapOf(
 )
 
 fun lunarInfo(): Lunar {
-    val c = ChineseCalendar(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"))
+    val c = lunarCalToday()
     val day = c.get(ChineseCalendar.DAY_OF_MONTH)
     val month = c.get(ChineseCalendar.MONTH) + 1
     val leap = c.get(ChineseCalendar.IS_LEAP_MONTH) == 1
