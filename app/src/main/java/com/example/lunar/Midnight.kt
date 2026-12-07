@@ -27,7 +27,7 @@ object Midnight {
 
     fun refreshAll(ctx: Context) {
         val mgr = AppWidgetManager.getInstance(ctx)
-        listOf(TetWidget::class.java, LunarWidget::class.java).forEach { cls ->
+        listOf(TetCountdownReceiver::class.java, LunarWidget::class.java).forEach { cls ->
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, cls))
             if (ids.isNotEmpty()) {
                 ctx.sendBroadcast(Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
