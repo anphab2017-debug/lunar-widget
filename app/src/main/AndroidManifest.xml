@@ -8,5 +8,12 @@
             <meta-data android:name="android.appwidget.provider"
                 android:resource="@xml/lunar_widget_info"/>
         </receiver>
+        <receiver android:name=".TetWidget" android:exported="true" android:label="Đếm ngược Tết">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/tet_widget_info"/>
+        </receiver>
     </application>
 </manifest>
