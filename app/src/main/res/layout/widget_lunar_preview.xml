@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:padding="8dp" android:background="@drawable/widget_bg">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="29" android:textSize="36sp" android:textStyle="bold"
+        android:textColor="#FFFFFF" android:includeFontPadding="false"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Tháng 10" android:textSize="13sp" android:textColor="#E0E7FF"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Năm Bính Ngọ" android:textSize="13sp" android:textColor="#C4B5FD"/>
+</LinearLayout>
