@@ -3,23 +3,13 @@ package com.example.lunar
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
-import android.icu.util.ChineseCalendar
-import android.icu.util.TimeZone
-import android.view.View
 import android.os.Bundle
 import android.util.TypedValue
+import android.view.View
 import android.widget.RemoteViews
 import java.util.Calendar
 
 data class Lunar(val day: String, val month: String, val year: String, val note: String)
-
-private val lunarHolidays = mapOf(
-    (1 to 1) to "Tết Nguyên Đán", (1 to 2) to "Mùng 2 Tết", (1 to 3) to "Mùng 3 Tết",
-    (1 to 15) to "Rằm tháng Giêng", (3 to 3) to "Tết Hàn Thực",
-    (3 to 10) to "Giỗ Tổ Hùng Vương", (4 to 15) to "Lễ Phật Đản",
-    (5 to 5) to "Tết Đoan Ngọ", (7 to 15) to "Rằm Vu Lan",
-    (8 to 15) to "Tết Trung Thu", (12 to 23) to "Ông Táo chầu trời"
-)
 
 private val solarHolidays = mapOf(
     (1 to 1) to "Tết Dương lịch", (2 to 14) to "Valentine",
@@ -30,35 +20,12 @@ private val solarHolidays = mapOf(
 )
 
 fun lunarInfo(): Lunar {
-    val c = lunarCalToday()
-    val day = c.get(ChineseCalendar.DAY_OF_MONTH)
-    val month = c.get(ChineseCalendar.MONTH) + 1
-    val leap = c.get(ChineseCalendar.IS_LEAP_MONTH) == 1
-    val year = c.get(ChineseCalendar.EXTENDED_YEAR) - 2637
-
-    val can = listOf("Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý")
-    val chi = listOf("Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi")
-
+    val l = VietnameseLunarCalendar.getTodayLunarDate()
     val s = Calendar.getInstance(java.util.TimeZone.getTimeZone("Asia/Ho_Chi_Minh"))
-    val sKey = (s.get(Calendar.MONTH) + 1) to s.get(Calendar.DAY_OF_MONTH)
-
     val notes = mutableListOf<String>()
-    if (!leap) {
-        if (month == 12 && day == c.getActualMaximum(ChineseCalendar.DAY_OF_MONTH)) notes += "Giao thừa"
-        lunarHolidays[month to day]?.let { notes += it }
-        if (notes.isEmpty()) {
-            if (day == 1) notes += "Mùng 1"
-            if (day == 15) notes += "Rằm"
-        }
-    }
-    solarHolidays[sKey]?.let { notes += it }
-
-    return Lunar(
-        "$day",
-        "Tháng $month${if (leap) " nhuận" else ""}",
-        "Năm ${can[(year + 6) % 10]} ${chi[(year + 8) % 12]}",
-        notes.joinToString(" • ")
-    )
+    l.specialEvent?.let { notes += it }
+    solarHolidays[(s.get(Calendar.MONTH) + 1) to s.get(Calendar.DAY_OF_MONTH)]?.let { notes += it }
+    return Lunar("${l.lunarDay}", l.formattedMonth, l.formattedYear, notes.joinToString(" • "))
 }
 
 class LunarWidget : AppWidgetProvider() {
