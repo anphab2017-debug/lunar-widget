@@ -54,7 +54,7 @@ fun lunarInfo(): Lunar {
     solarHolidays[sKey]?.let { notes += it }
 
     return Lunar(
-        "Ngày $day",
+        "$day",
         "Tháng $month${if (leap) " nhuận" else ""}",
         "Năm ${can[(year + 6) % 10]} ${chi[(year + 8) % 12]}",
         notes.joinToString(" • ")
@@ -82,9 +82,9 @@ class LunarWidget : AppWidgetProvider() {
         v.setTextViewText(R.id.tvMonth, l.month)
         v.setTextViewText(R.id.tvYear, l.year)
         v.setTextViewText(R.id.tvNote, l.note)
-        v.setTextViewTextSize(R.id.tvDay, TypedValue.COMPLEX_UNIT_SP, 22f * k)
-        v.setTextViewTextSize(R.id.tvMonth, TypedValue.COMPLEX_UNIT_SP, 16f * k)
-        v.setTextViewTextSize(R.id.tvYear, TypedValue.COMPLEX_UNIT_SP, 16f * k)
+        v.setTextViewTextSize(R.id.tvDay, TypedValue.COMPLEX_UNIT_SP, 44f * k)
+        v.setTextViewTextSize(R.id.tvMonth, TypedValue.COMPLEX_UNIT_SP, 15f * k)
+        v.setTextViewTextSize(R.id.tvYear, TypedValue.COMPLEX_UNIT_SP, 15f * k)
         v.setTextViewTextSize(R.id.tvNote, TypedValue.COMPLEX_UNIT_SP, 11f * k)
         v.setViewVisibility(R.id.tvNote, if (l.note.isEmpty()) View.GONE else View.VISIBLE)
         mgr.updateAppWidget(id, v)

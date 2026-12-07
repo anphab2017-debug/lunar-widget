@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="Lịch âm" android:allowBackup="true">
+    <application android:icon="@drawable/ic_launcher" android:roundIcon="@drawable/ic_launcher" android:label="Lịch âm" android:allowBackup="true">
         <receiver android:name=".LunarWidget" android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
