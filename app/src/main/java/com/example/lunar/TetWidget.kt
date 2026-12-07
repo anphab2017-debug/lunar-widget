@@ -51,7 +51,7 @@ fun tetInfo(): Tet {
 
 class TetWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
-        ids.forEach { draw(ctx, mgr, it) }
+        Midnight.schedule(ctx); ids.forEach { draw(ctx, mgr, it) }
     }
 
     override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, opts: Bundle) {
