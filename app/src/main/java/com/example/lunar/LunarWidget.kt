@@ -6,6 +6,8 @@ import android.content.Context
 import android.icu.util.ChineseCalendar
 import android.icu.util.TimeZone
 import android.view.View
+import android.os.Bundle
+import android.util.TypedValue
 import android.widget.RemoteViews
 import java.util.Calendar
 
@@ -61,13 +63,30 @@ fun lunarInfo(): Lunar {
 
 class LunarWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
+        ids.forEach { draw(ctx, mgr, it) }
+    }
+
+    override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, opts: Bundle) {
+        draw(ctx, mgr, id)
+    }
+
+    private fun draw(ctx: Context, mgr: AppWidgetManager, id: Int) {
+        val o = mgr.getAppWidgetOptions(id)
+        val w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 110)
+        val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+        val k = (minOf(w, h) / 110f).coerceIn(0.5f, 2.5f)
+
         val l = lunarInfo()
         val v = RemoteViews(ctx.packageName, R.layout.widget_lunar)
         v.setTextViewText(R.id.tvDay, l.day)
         v.setTextViewText(R.id.tvMonth, l.month)
         v.setTextViewText(R.id.tvYear, l.year)
         v.setTextViewText(R.id.tvNote, l.note)
+        v.setTextViewTextSize(R.id.tvDay, TypedValue.COMPLEX_UNIT_SP, 22f * k)
+        v.setTextViewTextSize(R.id.tvMonth, TypedValue.COMPLEX_UNIT_SP, 16f * k)
+        v.setTextViewTextSize(R.id.tvYear, TypedValue.COMPLEX_UNIT_SP, 16f * k)
+        v.setTextViewTextSize(R.id.tvNote, TypedValue.COMPLEX_UNIT_SP, 11f * k)
         v.setViewVisibility(R.id.tvNote, if (l.note.isEmpty()) View.GONE else View.VISIBLE)
-        ids.forEach { mgr.updateAppWidget(it, v) }
+        mgr.updateAppWidget(id, v)
     }
 }
