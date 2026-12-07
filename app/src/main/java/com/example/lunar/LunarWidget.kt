@@ -63,7 +63,7 @@ fun lunarInfo(): Lunar {
 
 class LunarWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
-        Midnight.schedule(ctx); ids.forEach { draw(ctx, mgr, it) }
+        ids.forEach { draw(ctx, mgr, it) }
     }
 
     override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, opts: Bundle) {

@@ -2,31 +2,32 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@drawable/tet_bg">
-    <ImageView android:id="@+id/ivMaiSmall" android:layout_width="20dp" android:layout_height="20dp"
-        android:layout_gravity="top|end" android:layout_margin="3dp"
-        android:src="@drawable/ic_mai" android:visibility="gone"/>
-    <ImageView android:id="@+id/ivMaiBig" android:layout_width="44dp" android:layout_height="44dp"
+    <ImageView android:layout_width="44dp" android:layout_height="44dp"
         android:layout_gravity="top|end" android:layout_margin="4dp"
         android:src="@drawable/ic_mai" android:alpha="0.95"/>
-    <ImageView android:id="@+id/ivMaiBottom" android:layout_width="34dp" android:layout_height="34dp"
+    <ImageView android:layout_width="34dp" android:layout_height="34dp"
         android:layout_gravity="bottom|start" android:layout_margin="6dp"
         android:src="@drawable/ic_mai" android:alpha="0.75" android:rotation="20"/>
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
-        android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        android:orientation="vertical" android:gravity="center" android:padding="12dp">
         <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:textColor="#FFE082"
-            android:fontFamily="sans-serif-medium" android:gravity="center"/>
+            android:layout_height="wrap_content" android:textSize="13sp"
+            android:textColor="#FFE082" android:fontFamily="sans-serif-medium"
+            android:visibility="gone"/>
         <TextView android:id="@+id/tvDays" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:textStyle="bold"
-            android:textColor="#FFD54F" android:includeFontPadding="false"/>
+            android:layout_height="wrap_content" android:textSize="48sp"
+            android:textStyle="bold" android:textColor="#FFD54F"
+            android:includeFontPadding="false"/>
         <TextView android:id="@+id/tvUnit" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:textColor="#FFF8E1"
-            android:gravity="center"/>
+            android:layout_height="wrap_content" android:textSize="13sp"
+            android:textColor="#FFF8E1"/>
         <TextView android:id="@+id/tvYear" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:textColor="#FFFFFF"
-            android:fontFamily="sans-serif-medium" android:visibility="gone"/>
+            android:layout_height="wrap_content" android:textSize="16sp"
+            android:fontFamily="sans-serif-medium" android:textColor="#FFFFFF"
+            android:layout_marginTop="4dp"/>
         <TextView android:id="@+id/tvSolar" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:textColor="#FFE082"
-            android:layout_marginTop="4dp" android:visibility="gone"/>
+            android:layout_height="wrap_content" android:textSize="12sp"
+            android:textColor="#FFE082" android:layout_marginTop="4dp"
+            android:visibility="gone"/>
     </LinearLayout>
 </FrameLayout>
